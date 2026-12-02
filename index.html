@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DARKHEART | Oyun Dünyası</title>
+<style>
+:root{--bg:#080611;--panel:#151025;--purple:#8b2cff;--pink:#d02cff;--text:#f7f2ff;--muted:#c6badb}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#35105f 0,transparent 55%),var(--bg);color:var(--text);font-family:Arial,Helvetica,sans-serif}
+header{position:sticky;top:0;z-index:5;background:#090613ed;border-bottom:1px solid #6420a8;padding:15px 5%;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.logo{font-size:clamp(24px,4vw,38px);font-weight:900;font-style:italic;letter-spacing:1px}.logo span{color:#b44cff;text-shadow:0 0 15px #a020ff}
+nav a{color:white;text-decoration:none;margin:0 10px;font-weight:bold}nav a:hover{color:#d08aff}
+.hero{text-align:center;padding:65px 18px 55px;background:linear-gradient(120deg,#110821,#210a3d 50%,#090615);border-bottom:1px solid #6420a8;position:relative;overflow:hidden}
+.hero:before,.hero:after{content:"";position:absolute;width:280px;height:280px;border:2px solid #8d26ff;filter:blur(2px);transform:rotate(45deg);opacity:.18}.hero:before{left:-150px;top:10px}.hero:after{right:-150px;bottom:-120px}
+h1{font-size:clamp(42px,8vw,86px);margin:0 0 10px;font-weight:1000;font-style:italic;text-shadow:0 0 22px #8e21ff}h1 span{color:#bd50ff}.hero p{font-size:clamp(17px,3vw,25px);color:#e2d3f7;margin:0 0 25px}
+.btn{border:0;border-radius:30px;background:linear-gradient(100deg,#7614ed,#c026ff);color:white;padding:13px 24px;font-size:16px;font-weight:bold;cursor:pointer;box-shadow:0 0 18px #8b2cff;text-decoration:none;display:inline-block}.btn:hover{filter:brightness(1.18)}
+main{max-width:1200px;margin:auto;padding:30px 18px 55px}.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}.section-title h2{font-size:30px;margin:0 0 20px}.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:18px}
+.card{background:linear-gradient(145deg,#1b1430,#100d1d);border:1px solid #7730c3;border-radius:17px;padding:22px 15px;text-align:center;box-shadow:0 0 15px #4d168533}.emoji{font-size:54px;margin:4px}.card h3{margin:10px 0 7px}.card p{color:var(--muted);min-height:20px}.card button{margin-top:8px}
+#gameArea{display:none;margin-top:28px;background:#120d20;border:1px solid #9c36ee;border-radius:18px;padding:20px;text-align:center;box-shadow:0 0 24px #7119bd44}
+#gameArea h2{margin-top:0}.game-tools{display:flex;justify-content:center;gap:10px;flex-wrap:wrap;margin:12px}
+.board{display:grid;gap:7px;justify-content:center;margin:16px auto}.xo{grid-template-columns:repeat(3,85px)}.xo button{height:85px;font-size:34px}
+.memory{grid-template-columns:repeat(4,65px)}.memory button{height:65px;font-size:25px}
+.game-cell{background:#24183b;border:1px solid #8b39d4;color:white;border-radius:10px;cursor:pointer;font-weight:bold}
+canvas{max-width:100%;background:#05040a;border:1px solid #8d35db;border-radius:12px;display:block;margin:12px auto}
+.note{color:#cdbbe4;min-height:24px}footer{text-align:center;border-top:1px solid #6720a5;padding:22px;color:#c7b9d8}footer strong{color:#bd50ff}
+@media(max-width:600px){header{justify-content:center}nav a{margin:0 6px;font-size:14px}.xo{grid-template-columns:repeat(3,75px)}.xo button{height:75px}}
+</style>
+</head>
+<body>
+<header><div class="logo">♛ DARK<span>HEART</span></div><nav><a href="#home">Ana Sayfa</a><a href="#games">Oyunlar</a><a href="#about">Hakkında</a></nav></header>
+<section class="hero" id="home"><h1>DARK<span>HEART</span></h1><p>En iyi oyunlar burada!</p><a class="btn" href="#games">▶ Oynamaya Başla</a></section>
+<main id="games">
+<div class="section-title"><h2>🎮 Oyunlar</h2><span class="note">Bir oyun seç ve hemen oyna!</span></div>
+<div class="games">
+<article class="card"><div class="emoji">🐍</div><h3>Yılan Oyunu</h3><p>Yemleri topla, rekor kır!</p><button class="btn" onclick="startSnake()">Oyna</button></article>
+<article class="card"><div class="emoji">❌⭕</div><h3>X-O Oyunu</h3><p>Arkadaşına karşı oyna!</p><button class="btn" onclick="startXO()">Oyna</button></article>
+<article class="card"><div class="emoji">🧠</div><h3>Hafıza Oyunu</h3><p>Eşleşen kartları bul!</p><button class="btn" onclick="startMemory()">Oyna</button></article>
+<article class="card"><div class="emoji">🏓</div><h3>Pong Oyunu</h3><p>Topu kaçırma!</p><button class="btn" onclick="startPong()">Oyna</button></article>
+</div>
+<section id="gameArea"><h2 id="gameTitle">Oyun</h2><div id="gameContent"></div><div class="game-tools"><button class="btn" onclick="closeGame()">Menüye Dön</button></div></section>
+</main>
+<footer id="about"><strong>DARKHEART</strong> © 2026 · Oyna, eğlen, iyi vakit geçir!</footer>
+<script>
+const area=document.getElementById('gameArea'),content=document.getElementById('gameContent'),title=document.getElementById('gameTitle');let timer=null, pongLoop=null;
+function show(name){clearInterval(timer);cancelAnimationFrame(pongLoop);title.textContent=name;content.innerHTML='';area.style.display='block';area.scrollIntoView({behavior:'smooth',block:'start'});}
+function closeGame(){clearInterval(timer);cancelAnimationFrame(pongLoop);area.style.display='none';content.innerHTML='';}
+function startXO(){show('X-O Oyunu');let cells=Array(9).fill(''),turn='X',done=false;content.innerHTML='<div class="note" id="xoNote">Sıra: X</div><div class="board xo" id="xoBoard"></div><button class="btn" onclick="startXO()">Yeniden Başla</button>';let b=document.getElementById('xoBoard');cells.forEach((_,i)=>{let x=document.createElement('button');x.className='game-cell';x.onclick=()=>{if(done||cells[i])return;cells[i]=turn;x.textContent=turn;let wins=[[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]];if(wins.some(w=>w.every(k=>cells[k]===turn))){document.getElementById('xoNote').textContent=turn+' kazandı!';done=true}else if(cells.every(Boolean)){document.getElementById('xoNote').textContent='Berabere!';done=true}else{turn=turn==='X'?'O':'X';document.getElementById('xoNote').textContent='Sıra: '+turn}};b.appendChild(x)})}
+function startMemory(){show('Hafıza Oyunu');let vals=['🍒','🚀','⭐','🐱','⚽','🎮','🍀','🔥'];vals=[...vals,...vals].sort(()=>Math.random()-.5);let open=[],matched=0,moves=0;content.innerHTML='<p class="note" id="memNote">Hamle: 0</p><div class="board memory" id="memBoard"></div><button class="btn" onclick="startMemory()">Yeniden Başla</button>';let board=document.getElementById('memBoard');vals.forEach(v=>{let c=document.createElement('button');c.className='game-cell';c.textContent='?';c.onclick=()=>{if(c.dataset.done||open.includes(c)||open.length===2)return;c.textContent=v;open.push(c);if(open.length===2){moves++;document.getElementById('memNote').textContent='Hamle: '+moves;if(open[0].textContent===open[1].textContent){open.forEach(z=>z.dataset.done='1');matched+=2;open=[];if(matched===16)document.getElementById('memNote').textContent='Tebrikler! '+moves+' hamlede bitirdin!'}else{let pair=[...open];setTimeout(()=>{pair.forEach(z=>z.textContent='?');open=[]},650)}}};board.appendChild(c)})}
+function startSnake(){show('Yılan Oyunu');content.innerHTML='<p class="note">Yön tuşlarıyla veya WASD ile hareket et. Yemleri topla!</p><p id="snakeScore">Puan: 0</p><canvas id="snakeCanvas" width="400" height="400"></canvas><button class="btn" onclick="startSnake()">Yeniden Başla</button>';let c=document.getElementById('snakeCanvas'),ctx=c.getContext('2d'),size=20,s=[{x:10,y:10}],d={x:1,y:0},food={x:5,y:5},score=0,dead=false;function key(e){let k=e.key.toLowerCase();if((k==='arrowup'||k==='w')&&d.y!==1)d={x:0,y:-1};if((k==='arrowdown'||k==='s')&&d.y!==-1)d={x:0,y:1};if((k==='arrowleft'||k==='a')&&d.x!==1)d={x:-1,y:0};if((k==='arrowright'||k==='d')&&d.x!==-1)d={x:1,y:0}}window.addEventListener('keydown',key);timer=setInterval(()=>{if(dead)return;let h={x:s[0].x+d.x,y:s[0].y+d.y};if(h.x<0||h.y<0||h.x>=20||h.y>=20||s.some(p=>p.x===h.x&&p.y===h.y)){dead=true;clearInterval(timer);window.removeEventListener('keydown',key);ctx.fillStyle='white';ctx.font='22px Arial';ctx.fillText('Oyun bitti! Puan: '+score,95,200);return}s.unshift(h);if(h.x===food.x&&h.y===food.y){score++;document.getElementById('snakeScore').textContent='Puan: '+score;food={x:Math.floor(Math.random()*20),y:Math.floor(Math.random()*20)}}else s.pop();ctx.fillStyle='#080611';ctx.fillRect(0,0,400,400);ctx.fillStyle='#c04bff';s.forEach(p=>ctx.fillRect(p.x*size+1,p.y*size+1,18,18));ctx.fillStyle='#ffcf4a';ctx.fillRect(food.x*size+2,food.y*size+2,16,16)},120)}
+function startPong(){show('Pong Oyunu');content.innerHTML='<p class="note">Fareyi veya parmağını oyun alanında yukarı-aşağı hareket ettir. Bilgisayara karşı oyna!</p><p id="pongScore">Sen 0 - 0 Bilgisayar</p><canvas id="pongCanvas" width="500" height="300"></canvas><button class="btn" onclick="startPong()">Yeniden Başla</button>';let c=document.getElementById('pongCanvas'),ctx=c.getContext('2d'),py=120,by=120,x=250,y=150,vx=3,vy=2,ps=0,bs=0;function move(e){let r=c.getBoundingClientRect(),clientY=e.touches?e.touches[0].clientY:e.clientY;py=(clientY-r.top)*c.height/r.height-35}c.addEventListener('mousemove',move);c.addEventListener('touchmove',move,{passive:true});function frame(){ctx.fillStyle='#080611';ctx.fillRect(0,0,500,300);ctx.setLineDash([8,8]);ctx.strokeStyle='#7541a5';ctx.beginPath();ctx.moveTo(250,0);ctx.lineTo(250,300);ctx.stroke();ctx.setLineDash([]);ctx.fillStyle='#d9b5ff';ctx.fillRect(15,py,12,70);ctx.fillRect(473,by,12,70);ctx.beginPath();ctx.arc(x,y,8,0,Math.PI*2);ctx.fill();by+=((y-35)-by)*.06;x+=vx;y+=vy;if(y<8||y>292)vy*=-1;if(x<27&&y>py&&y<py+70)vx=Math.abs(vx)*1.04;if(x>465&&y>by&&y<by+70)vx=-Math.abs(vx)*1.04;if(x<0){bs++;reset()}if(x>500){ps++;reset()}document.getElementById('pongScore').textContent='Sen '+ps+' - '+bs+' Bilgisayar';pongLoop=requestAnimationFrame(frame)}function reset(){x=250;y=150;vx=ps+bs>4?4:3;vx*=Math.random()>.5?1:-1;vy=(Math.random()>.5?1:-1)*2}frame()}
+</script>
+</body></html>
